@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliks Court | Private Tennis Court in Sherman Oaks, Los Angeles</title>
+<meta name="description" content="Rent a private outdoor hardcourt in Sherman Oaks, Los Angeles. $35 per hour, court lights available, parking for 5 cars. Rated 4.9 from 88 reviews. Book on Swimply.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --green:#174a3a;      /* court surround */
+  --green-2:#1f5f4b;
+  --blue:#245a7e;       /* playing surface */
+  --blue-2:#2f6f98;
+  --line:#ffffff;
+  --ball:#d6ee3a;       /* optic yellow */
+  --ball-dark:#b7cf1c;
+  --sand:#f4f2ea;
+  --ink:#10221c;
+  --muted:#5b6b64;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 18px 40px -18px rgba(16,34,28,.35);
+  --ease:cubic-bezier(.22,.8,.26,1);
+  --display:"Big Shoulders Display", Impact, sans-serif;
+  --body:"Manrope", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);color:var(--ink);background:var(--sand);line-height:1.6;font-size:16.5px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900}
+.kicker{display:inline-flex;align-items:center;gap:.55rem;font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.kicker i{color:var(--ball-dark)}
+.lead{color:var(--muted);max-width:56ch;margin-top:1rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:.98rem;padding:.95rem 1.5rem;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s}
+.btn-ball{background:var(--ball);color:var(--ink);box-shadow:0 10px 24px -10px rgba(183,207,28,.9)}
+.btn-ball:hover{transform:translateY(-3px);background:#e3f75a}
+.btn-ball i{transition:transform .3s var(--ease)}
+.btn-ball:hover i{transform:translateX(4px)}
+.btn-line{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-line:hover{background:#fff;color:var(--green)}
+.btn-dark{background:var(--green);color:#fff}
+.btn-dark:hover{background:var(--blue);transform:translateY(-3px)}
+
+/* Header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding:1.1rem 0}
+header.scrolled{background:rgba(23,74,58,.96);backdrop-filter:blur(8px);box-shadow:0 8px 24px -14px rgba(0,0,0,.5);padding:.7rem 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.7rem;color:#fff;font-family:var(--display);font-weight:900;font-size:1.65rem;text-transform:uppercase;letter-spacing:.02em}
+.logo .mark{width:40px;height:40px;border-radius:50%;background:var(--ball);display:grid;place-items:center;color:var(--ink);font-size:1.1rem;transition:transform .6s var(--ease)}
+.logo:hover .mark{transform:rotate(200deg)}
+.nav ul{display:flex;gap:1.8rem;list-style:none}
+.nav ul a{color:rgba(255,255,255,.85);font-weight:700;font-size:.95rem;position:relative;padding:.3rem 0;transition:color .25s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ball);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav ul a:hover{color:#fff}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav .btn{padding:.7rem 1.2rem;font-size:.9rem}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;width:44px;height:44px}
+
+/* HERO: court frame */
+.hero{position:relative;background:var(--green);color:#fff;padding:8.5rem 0 0;overflow:hidden}
+/* FAR layer: faint court lines */
+.hero-far{position:absolute;inset:0;pointer-events:none;opacity:.12}
+.hero-far::before{content:"";position:absolute;left:4%;right:4%;top:110px;bottom:120px;border:3px solid #fff}
+.hero-far::after{content:"";position:absolute;left:50%;top:110px;bottom:120px;border-left:3px solid #fff}
+.hero-far span{position:absolute;left:4%;right:4%;top:50%;border-top:3px solid #fff}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:end}
+.hero-copy{padding-bottom:4.5rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:.45rem .9rem;border-radius:999px;font-weight:700;font-size:.85rem}
+.badge i{color:var(--ball)}
+.hero h1{font-size:clamp(3.3rem,7.5vw,6.4rem);font-weight:900;margin:1.3rem 0 1.1rem}
+.hero h1 em{font-style:normal;color:var(--ball)}
+.hero p{color:rgba(255,255,255,.82);max-width:46ch;font-size:1.08rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.hero-trust{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2rem;font-weight:700;font-size:.92rem;color:rgba(255,255,255,.85)}
+.hero-trust i{color:var(--ball);margin-right:.35rem}
+/* MID layer: scoreboard panel */
+.hero-board{position:relative;align-self:end;margin-bottom:4.5rem}
+.board{position:relative;background:var(--ink);border-radius:20px;padding:1.6rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08)}
+.board::before{content:"";position:absolute;inset:10px;border:2px solid rgba(255,255,255,.08);border-radius:14px;pointer-events:none}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1.1rem;border-bottom:2px dashed rgba(255,255,255,.14)}
+.board-head small{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:800}
+.board-head h3{font-size:1.8rem;font-weight:900;color:#fff;margin-top:.2rem}
+.live{display:inline-flex;align-items:center;gap:.5rem;background:rgba(214,238,58,.12);color:var(--ball);font-weight:800;font-size:.8rem;padding:.4rem .8rem;border-radius:999px;white-space:nowrap}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ball);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(214,238,58,.7)}70%{box-shadow:0 0 0 9px rgba(214,238,58,0)}100%{box-shadow:0 0 0 0 rgba(214,238,58,0)}}
+.board-rows{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.2rem 0}
+.cell{background:rgba(255,255,255,.05);border-radius:12px;padding:.9rem 1rem;transition:background .3s,transform .3s var(--ease)}
+.cell:hover{background:var(--blue);transform:translateY(-3px)}
+.cell span{display:flex;align-items:center;gap:.45rem;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.cell span i{color:var(--ball)}
+.cell b{display:block;font-family:var(--display);font-size:2.1rem;font-weight:900;color:#fff;line-height:1.05;margin-top:.3rem}
+.cell b em{font-style:normal;font-family:var(--body);font-size:.85rem;color:rgba(255,255,255,.6);font-weight:700}
+.cell.main{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--blue)}
+.cell.main b{font-size:3.2rem;color:var(--ball)}
+.cell.main .stars{text-align:right;font-weight:700;font-size:.9rem;color:#fff}
+.cell.main .stars i{color:var(--ball)}
+.board .btn{width:100%;justify-content:center}
+.board .fine{text-align:center;font-size:.82rem;color:rgba(255,255,255,.55);margin-top:.8rem}
+/* CLOSE layer */
+/* SOMETHING TO STAND ON: baseline */
+.baseline{position:relative;z-index:4;background:var(--line);color:var(--ink);border-top:6px solid var(--ball)}
+.baseline .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.stat{padding:1.4rem 1rem;display:flex;align-items:center;gap:.85rem;border-right:1px solid #e6e8e2;transition:background .3s}
+.stat:last-child{border-right:0}
+.stat:hover{background:#f7f9ef}
+.stat i{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--ball);transition:transform .4s var(--ease)}
+.stat:hover i{transform:translateY(-3px) rotate(-8deg)}
+.stat b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:800;line-height:1}
+.stat span{font-size:.82rem;color:var(--muted);font-weight:600}
+
+/* Sections */
+section{padding:6.5rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
+
+/* GALLERY: laid out like a court split by the net */
+.gallery{background:var(--sand)}
+.court-gallery{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px;padding:14px;background:var(--blue);border-radius:22px;box-shadow:var(--shadow);
+  grid-template-areas:"a a b b" "a a v c" "d s1 s2 s2" "d s3 s3 s4"}
+.ga{grid-area:a}.gb{grid-area:b}.gc{grid-area:c}.gd{grid-area:d}.gv{grid-area:v}
+.g1{grid-area:s1}.g2{grid-area:s2}.g3{grid-area:s3}.g4{grid-area:s4}
+.shot{position:relative;overflow:hidden;border-radius:12px;cursor:zoom-in;border:0;padding:0;background:var(--green);width:100%;height:100%;font:inherit}
+.shot.video{cursor:pointer}
+.play-btn{position:absolute;left:50%;top:50%;translate:-50% -50%;width:66px;height:66px;border-radius:50%;background:var(--ball);color:var(--ink);display:grid;place-items:center;font-size:1.3rem;box-shadow:0 0 0 0 rgba(214,238,58,.6);animation:pulse 2s infinite;transition:transform .35s var(--ease)}
+.shot.video:hover .play-btn{transform:scale(1.12)}
+.shot.video::after{content:"";position:absolute;inset:0;background:rgba(16,34,28,.25);transition:background .35s}
+.shot.video:hover::after{background:rgba(16,34,28,.1)}
+.shot.video .play-btn,.shot.video .tag{z-index:2}
+.gallery-count{display:inline-flex;align-items:center;gap:.5rem;background:var(--green);color:#fff;font-weight:700;font-size:.85rem;padding:.5rem .95rem;border-radius:999px}
+.gallery-count i{color:var(--ball)}
+.lightbox video{max-width:min(1100px,90vw);max-height:80vh;border-radius:12px;background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
+.shot:hover img{transform:scale(1.07)}
+.shot .tag{position:absolute;left:14px;bottom:14px;background:rgba(16,34,28,.82);color:#fff;font-weight:700;font-size:.82rem;padding:.45rem .8rem;border-radius:999px;display:flex;gap:.5rem;align-items:center;transform:translateY(6px);opacity:.92;transition:transform .35s var(--ease),opacity .35s}
+.shot:hover .tag{transform:none;opacity:1}
+.shot .tag i{color:var(--ball)}
+.shot .zoom{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:.35s var(--ease)}
+.shot:hover .zoom{opacity:1;transform:none}
+.gallery-note{margin-top:1.4rem;display:flex;gap:.6rem;align-items:center;color:var(--muted);font-weight:600;font-size:.92rem}
+.gallery-note i{color:var(--blue)}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,22,18,.94);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:min(1100px,90vw);max-height:80vh;border-radius:12px;transform:scale(.96);transition:transform .4s var(--ease)}
+.lightbox.open img{transform:none}
+.lb-btn{position:absolute;width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer;transition:background .25s,transform .25s}
+.lb-btn:hover{background:var(--ball);transform:scale(1.06)}
+.lb-close{top:24px;right:24px}
+.lb-prev{left:24px;top:50%;translate:0 -50%}
+.lb-next{right:24px;top:50%;translate:0 -50%}
+.lb-count{position:absolute;bottom:26px;left:50%;translate:-50% 0;color:#fff;font-weight:700;letter-spacing:.1em}
+
+/* PLAY: good for */
+.play{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.play::before{content:"";position:absolute;inset:40px 4%;border:2px solid rgba(255,255,255,.08);pointer-events:none}
+.play .kicker{color:var(--ball)}
+.play .lead{color:rgba(255,255,255,.75)}
+.play-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.play-card{position:relative;background:var(--green-2);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:2rem 1.7rem 1.8rem;transition:transform .4s var(--ease),background .4s,border-color .4s}
+.play-card:hover{transform:translateY(-8px);background:var(--blue);border-color:rgba(255,255,255,.35)}
+.play-card .num{position:absolute;right:1.4rem;top:1.1rem;font-family:var(--display);font-size:3.2rem;font-weight:900;color:rgba(255,255,255,.08)}
+.play-card .ico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:rgba(214,238,58,.12);color:var(--ball);font-size:1.4rem;margin-bottom:1.3rem;transition:background .4s var(--ease),color .4s var(--ease),transform .4s var(--ease)}
+.play-card:hover .ico{background:var(--ball);color:var(--ink);transform:translateY(-4px)}
+.play-card h3{font-size:1.9rem;font-weight:800;margin-bottom:.6rem}
+.play-card p{color:rgba(255,255,255,.75);font-size:.96rem}
+
+/* RATES + estimator */
+.rates-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:2.5rem;align-items:start}
+.rate-list{display:grid;gap:1rem;margin-top:2rem}
+.rate-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--card);border-radius:var(--radius);padding:1.2rem 1.4rem;border-left:5px solid var(--blue);box-shadow:0 6px 18px -12px rgba(16,34,28,.3);transition:transform .35s var(--ease),border-color .35s}
+.rate-row:hover{transform:translateX(6px);border-color:var(--ball-dark)}
+.rate-row .l{display:flex;align-items:center;gap:1rem}
+.rate-row .l i{width:42px;height:42px;border-radius:10px;background:var(--sand);display:grid;place-items:center;color:var(--blue)}
+.rate-row b{display:block}
+.rate-row small{color:var(--muted);font-weight:600}
+.rate-row .p{font-family:var(--display);font-size:1.9rem;font-weight:900;color:var(--green);white-space:nowrap}
+.rate-row .p span{font-family:var(--body);font-size:.85rem;color:var(--muted);font-weight:700}
+
+.planner{background:var(--blue);color:#fff;border-radius:22px;padding:2.2rem;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.planner::before{content:"";position:absolute;inset:16px;border:2px solid rgba(255,255,255,.22);border-radius:12px;pointer-events:none}
+.planner::after{content:"";position:absolute;left:16px;right:16px;top:50%;border-top:2px dashed rgba(255,255,255,.15);pointer-events:none}
+.planner > *{position:relative;z-index:1}
+.planner h3{font-size:2.2rem;font-weight:900}
+.planner .sub{color:rgba(255,255,255,.75);font-size:.95rem;margin:.4rem 0 1.6rem}
+.field{margin-bottom:1.3rem}
+.field label,.field .lbl{display:block;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem;color:rgba(255,255,255,.85)}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 .92rem var(--body);padding:.6rem 1rem;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.chip:hover{border-color:#fff;transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--ball);border-color:var(--ball);color:var(--ink)}
+.chip i{margin-right:.35rem}
+.total{display:flex;align-items:end;justify-content:space-between;gap:1rem;background:rgba(16,34,28,.45);border-radius:12px;padding:1.2rem 1.3rem;margin:1.6rem 0 1.2rem}
+.total small{display:block;font-weight:700;color:rgba(255,255,255,.7);font-size:.85rem}
+.total output{font-family:var(--display);font-size:3rem;font-weight:900;color:var(--ball);line-height:1;transition:transform .3s var(--ease)}
+.total output.bump{transform:scale(1.08)}
+.planner .btn{width:100%;justify-content:center}
+.planner .fine{font-size:.82rem;color:rgba(255,255,255,.65);margin-top:.9rem;text-align:center}
+
+/* HOST */
+.host{background:var(--card)}
+.host-grid{display:grid;grid-template-columns:auto 1fr auto;gap:3rem;align-items:center;background:var(--sand);border-radius:24px;padding:2.6rem 3rem;position:relative;overflow:hidden}
+.host-grid::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:30px solid rgba(214,238,58,.35)}
+.avatar{width:130px;height:130px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px var(--ball),var(--shadow);background:var(--green);display:grid;place-items:center;color:var(--ball);font-family:var(--display);font-size:3rem;font-weight:900}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.host h2{font-size:clamp(2rem,4vw,2.8rem)}
+.host p{color:var(--muted);margin-top:.6rem;max-width:52ch}
+.host-facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.host-facts span{background:#fff;border-radius:999px;padding:.45rem .9rem;font-weight:700;font-size:.85rem}
+.host-facts i{color:var(--blue);margin-right:.35rem}
+.host-grid .btn{position:relative;z-index:1}
+
+/* REVIEWS */
+.reviews-top{display:flex;align-items:center;gap:1.4rem;background:var(--green);color:#fff;border-radius:18px;padding:1.4rem 1.8rem}
+.big-score{font-family:var(--display);font-size:4rem;font-weight:900;color:var(--ball);line-height:1}
+.reviews-top .stars i{color:var(--ball)}
+.reviews-top p{color:rgba(255,255,255,.75);font-size:.9rem;font-weight:600}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.6rem}
+.review{background:var(--card);border-radius:var(--radius);padding:1.5rem;border-top:4px solid var(--blue);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.review:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--ball-dark)}
+.review .stars{color:#e0a600;font-size:.85rem;margin-bottom:.7rem}
+.review q{display:block;font-weight:600;font-size:1.02rem;quotes:none}
+.review .who{display:flex;align-items:center;gap:.7rem;margin-top:1.1rem}
+.review .ini{width:38px;height:38px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:800;color:var(--green)}
+.review .who b{display:block;font-size:.95rem}
+.review .who small{color:var(--muted);font-size:.8rem}
+
+/* GOOD TO KNOW */
+.know{background:var(--card)}
+.know-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.know-box{border-radius:20px;padding:2rem;background:var(--sand)}
+.know-box h3{font-size:1.9rem;font-weight:800;display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem}
+.know-box h3 i{font-size:1.2rem;color:var(--blue)}
+.know-list{list-style:none;display:grid;gap:.8rem}
+.know-list li{display:flex;gap:.9rem;align-items:flex-start;background:#fff;border-radius:12px;padding:.9rem 1rem;transition:transform .3s var(--ease)}
+.know-list li:hover{transform:translateX(5px)}
+.know-list li i{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:.9rem}
+.ok i{background:#e5f1ea;color:var(--green)}
+.no i{background:#fbe9e6;color:#b2402c}
+.know-list b{display:block;font-size:.97rem}
+.know-list small{color:var(--muted);font-size:.86rem}
+
+/* FINAL CTA */
+.final{position:relative;padding:0;background:var(--green);color:#fff;overflow:hidden}
+.final-grid{display:grid;grid-template-columns:1.1fr 1fr;min-height:440px}
+.final-img{position:relative;overflow:hidden}
+.final-img img{width:100%;height:100%;object-fit:cover}
+.final-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--green))}
+.final-copy{padding:4.5rem 3rem;display:flex;flex-direction:column;justify-content:center;position:relative}
+.final-copy::before{content:"";position:absolute;left:0;right:3rem;top:2.5rem;bottom:2.5rem;border:2px solid rgba(255,255,255,.12);border-left:0;pointer-events:none}
+.final-copy h2{color:#fff}
+.final-copy h2 em{font-style:normal;color:var(--ball)}
+.final-copy p{color:rgba(255,255,255,.8);margin:1rem 0 2rem;max-width:42ch}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.75);padding:4rem 0 0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem}
+footer h4{color:#fff;font-family:var(--display);font-size:1.35rem;text-transform:uppercase;margin-bottom:1rem;font-weight:800}
+footer ul{list-style:none;display:grid;gap:.6rem}
+footer a{transition:color .25s}
+footer a:hover{color:var(--ball)}
+footer i{color:var(--ball);width:20px}
+.logo .mark i,footer .logo .mark i{color:var(--ink);width:auto}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding:1.3rem 0;text-align:center;font-size:.88rem}
+
+
+/* Mobile side drawer */
+.drawer-overlay{position:fixed;inset:0;z-index:90;background:rgba(10,22,18,.6);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:95;width:min(340px,86vw);background:var(--green);color:#fff;display:flex;flex-direction:column;padding:1.2rem 1.4rem 1.6rem;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;box-shadow:-20px 0 40px -20px rgba(0,0,0,.6);overflow-y:auto}
+.drawer::before{content:"";position:absolute;inset:12px;border:2px solid rgba(255,255,255,.07);border-radius:12px;pointer-events:none}
+body.drawer-open .drawer-overlay{opacity:1;visibility:visible}
+body.drawer-open .drawer{transform:none;visibility:visible}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer-top .logo{font-size:1.35rem}
+.drawer-top .logo .mark{width:34px;height:34px;font-size:.95rem}
+.drawer-close{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:1.2rem;cursor:pointer;transition:background .25s,transform .25s}
+.drawer-close:hover{background:var(--ball);color:var(--ink);transform:rotate(90deg)}
+.drawer nav{flex:1;margin-top:1rem}
+.drawer ul{list-style:none;display:grid;gap:.3rem}
+.drawer ul a{display:flex;align-items:center;gap:.9rem;padding:.95rem .8rem;border-radius:12px;font-weight:700;font-size:1.05rem;transition:background .25s,transform .25s var(--ease)}
+.drawer ul a i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(214,238,58,.12);color:var(--ball);font-size:.95rem;transition:background .25s,color .25s}
+.drawer ul a .fa-chevron-right{margin-left:auto;width:auto;height:auto;background:none;color:rgba(255,255,255,.35);font-size:.8rem}
+.drawer ul a:hover,.drawer ul a:focus-visible{background:rgba(255,255,255,.07);transform:translateX(4px)}
+.drawer ul a:hover i:first-child{background:var(--ball);color:var(--ink)}
+.drawer li{opacity:0;transform:translateX(20px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+body.drawer-open .drawer li{opacity:1;transform:none}
+body.drawer-open .drawer li:nth-child(2){transition-delay:.05s}
+body.drawer-open .drawer li:nth-child(3){transition-delay:.1s}
+body.drawer-open .drawer li:nth-child(4){transition-delay:.15s}
+body.drawer-open .drawer li:nth-child(5){transition-delay:.2s}
+.drawer-foot{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12)}
+.drawer-price{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font-weight:700;font-size:.9rem;color:rgba(255,255,255,.75)}
+.drawer-price b{font-family:var(--display);font-size:1.8rem;color:var(--ball)}
+.drawer-foot .btn{width:100%;justify-content:center}
+.drawer-foot small{display:block;text-align:center;margin-top:.8rem;color:rgba(255,255,255,.6);font-size:.82rem}
+body.drawer-open{overflow:hidden}
+@media (min-width:821px){.drawer,.drawer-overlay{display:none}}
+
+/* Tennis ball cursor (mouse users only) */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.75'%3E%3Cstop offset='0' stop-color='%23f2ff8c'/%3E%3Cstop offset='.5' stop-color='%23d6ee3a'/%3E%3Cstop offset='1' stop-color='%23a9c01a'/%3E%3C/radialGradient%3E%3CclipPath id='c'%3E%3Ccircle cx='14' cy='14' r='12'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='14' cy='14' r='12' fill='url(%23g)' stroke='%2310221c' stroke-width='1.2'/%3E%3Cg clip-path='url(%23c)' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Ccircle cx='-1' cy='14' r='11'/%3E%3Ccircle cx='29' cy='14' r='11'/%3E%3C/g%3E%3C/svg%3E") 14 14, auto}
+  a,button,.shot,.shot.video,.chip,.btn,.lb-btn,[role="button"]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.75'%3E%3Cstop offset='0' stop-color='%23f2ff8c'/%3E%3Cstop offset='.5' stop-color='%23d6ee3a'/%3E%3Cstop offset='1' stop-color='%23a9c01a'/%3E%3C/radialGradient%3E%3CclipPath id='c'%3E%3Ccircle cx='19' cy='19' r='13'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='19' cy='19' r='17.5' fill='none' stroke='%23d6ee3a' stroke-opacity='.55' stroke-width='2'/%3E%3Ccircle cx='19' cy='19' r='13' fill='url(%23g)' stroke='%2310221c' stroke-width='1.2'/%3E%3Cg clip-path='url(%23c)' fill='none' stroke='%23fff' stroke-width='1.9'%3E%3Ccircle cx='3' cy='19' r='12'/%3E%3Ccircle cx='35' cy='19' r='12'/%3E%3C/g%3E%3C/svg%3E") 19 19, pointer}
+}
+
+/* Mobile sticky CTA */
+.mobile-cta{display:none}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1rem}
+  .hero-copy{padding-bottom:1rem}
+  .hero-board{max-width:560px;margin-bottom:3.5rem}
+  .baseline .wrap{grid-template-columns:repeat(3,1fr)}
+  .stat{border-bottom:1px solid #e6e8e2}
+  .rates-grid{grid-template-columns:1fr}
+  .review-grid{grid-template-columns:1fr 1fr}
+  .host-grid{grid-template-columns:auto 1fr;padding:2.2rem}
+  .host-grid .btn{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:820px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+
+  .court-gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:10px;padding:10px;
+    grid-template-areas:"a a" "a a" "b b" "v c" "d s1" "d s4" "s2 s2" "s3 s3"}
+  .play-grid{grid-template-columns:1fr}
+  .know-grid{grid-template-columns:1fr}
+  .final-grid{grid-template-columns:1fr}
+  .final-img{height:260px}
+  .final-img::after{background:linear-gradient(180deg,transparent 50%,var(--green))}
+  .final-copy{padding:2.5rem 6% 4rem}
+  .final-copy::before{display:none}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:4.5rem 0}
+  .mobile-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:999px;padding:.55rem .55rem .55rem 1.3rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .4s var(--ease)}
+  .mobile-cta.show{transform:none}
+  .mobile-cta b{font-family:var(--display);font-size:1.4rem;color:var(--ball)}
+  .mobile-cta .btn{padding:.7rem 1.1rem;font-size:.9rem}
+  footer{padding-bottom:5rem}
+}
+@media (max-width:560px){
+  .hero{padding-top:7rem}
+  .board{padding:1.2rem}
+  .cell b{font-size:1.7rem}
+  .cell.main b{font-size:2.6rem}
+  .baseline .wrap{grid-template-columns:1fr 1fr}
+  .stat:last-child{grid-column:1/-1}
+  .review-grid{grid-template-columns:1fr}
+  .host-grid{grid-template-columns:1fr;text-align:left;padding:2rem 1.5rem}
+  .reviews-top{flex-wrap:wrap}
+  .planner{padding:1.8rem 1.4rem}
+  .rate-row{padding:1rem}
+  .rate-row .l i{display:none}
+  .lb-prev{left:10px}.lb-next{right:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav" id="nav">
+    <a href="#home" class="logo" aria-label="Feliks Court home"><span class="mark"><i class="fa-solid fa-table-tennis-paddle-ball"></i></span>Feliks Court</a>
+    <ul id="menu">
+      <li><a href="#court">The Court</a></li>
+      <li><a href="#play">Play</a></li>
+      <li><a href="#rates">Rates</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#know">Good to Know</a></li>
+    </ul>
+    <a class="btn btn-ball book-link" href="#" target="_blank" rel="noopener">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-top">
+    <a href="#home" class="logo"><span class="mark"><i class="fa-solid fa-table-tennis-paddle-ball"></i></span>Feliks Court</a>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#court"><i class="fa-regular fa-images"></i>The Court<i class="fa-solid fa-chevron-right"></i></a></li>
+      <li><a href="#play"><i class="fa-solid fa-baseball"></i>Play<i class="fa-solid fa-chevron-right"></i></a></li>
+      <li><a href="#rates"><i class="fa-solid fa-tag"></i>Rates<i class="fa-solid fa-chevron-right"></i></a></li>
+      <li><a href="#reviews"><i class="fa-solid fa-star"></i>Reviews<i class="fa-solid fa-chevron-right"></i></a></li>
+      <li><a href="#know"><i class="fa-solid fa-clipboard-list"></i>Good to Know<i class="fa-solid fa-chevron-right"></i></a></li>
+    </ul>
+  </nav>
+  <div class="drawer-foot">
+    <div class="drawer-price"><span><i class="fa-solid fa-star" style="color:var(--ball)"></i> 4.9 &middot; 88 reviews</span><b>$35<span style="font-family:var(--body);font-size:.8rem;color:rgba(255,255,255,.7)"> /hr</span></b></div>
+    <a class="btn btn-ball book-link" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-calendar-check"></i> Book on Swimply</a>
+    <small><i class="fa-solid fa-shield-halved"></i> Free cancellation up to 2 hours before</small>
+  </div>
+</aside>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home" style="padding-bottom:0">
+  <div class="hero-far" aria-hidden="true"><span></span></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="badge reveal"><i class="fa-solid fa-location-dot"></i> Sherman Oaks, Los Angeles</span>
+      <h1 class="reveal d1">Your own <em>private</em> tennis court</h1>
+      <p class="reveal d2">An outdoor hardcourt tucked away from the neighbors and the main house. No waiting lists, no shared courts. Just you, your partner and the next point.</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-ball book-link" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-calendar-check"></i> Check Availability</a>
+        <a class="btn btn-line" href="#court"><i class="fa-regular fa-images"></i> See the Court</a>
+      </div>
+      <div class="hero-trust reveal d3">
+        <span><i class="fa-solid fa-star"></i>4.9 from 88 reviews</span>
+        <span><i class="fa-solid fa-rotate"></i>Highly rebooked</span>
+        <span><i class="fa-solid fa-bolt"></i>Replies within an hour</span>
+      </div>
+    </div>
+
+    <div class="hero-board reveal d2">
+      <div class="board">
+        <div class="board-head">
+          <div><small>Court board</small><h3>Feliks Court</h3></div>
+          <span class="live">Book online</span>
+        </div>
+        <div class="board-rows">
+          <div class="cell main">
+            <div><span><i class="fa-solid fa-sun"></i> Court time</span><b>$35<em> /hour</em></b></div>
+            <div class="stars"><i class="fa-solid fa-star"></i> 4.9<br><small style="opacity:.7">88 reviews</small></div>
+          </div>
+          <div class="cell"><span><i class="fa-solid fa-moon"></i> Late hours</span><b>$40<em> /hr</em></b></div>
+          <div class="cell"><span><i class="fa-solid fa-lightbulb"></i> Lights</span><b>+$10<em> /hr</em></b></div>
+          <div class="cell"><span><i class="fa-solid fa-user-group"></i> Players</span><b>Up to 10</b></div>
+          <div class="cell"><span><i class="fa-solid fa-square-parking"></i> Parking</span><b>5 cars</b></div>
+        </div>
+        <a class="btn btn-ball book-link" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-calendar-check"></i> See Open Times</a>
+        <p class="fine"><i class="fa-solid fa-shield-halved"></i> Free cancellation up to 2 hours before</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- the baseline everything stands on -->
+  <div class="baseline">
+    <div class="wrap">
+      <div class="stat"><i class="fa-solid fa-dollar-sign"></i><div><b>$35/hr</b><span>Daytime play</span></div></div>
+      <div class="stat"><i class="fa-solid fa-lightbulb"></i><div><b>Lights</b><span>For evening sets</span></div></div>
+      <div class="stat"><i class="fa-solid fa-user-group"></i><div><b>Up to 10</b><span>Players on court</span></div></div>
+      <div class="stat"><i class="fa-solid fa-square-parking"></i><div><b>5 cars</b><span>Free on site parking</span></div></div>
+      <div class="stat"><i class="fa-solid fa-shield-halved"></i><div><b>Free cancel</b><span>Up to 2 hrs before</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="court">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal">
+        <span class="kicker"><i class="fa-solid fa-camera"></i> The Court</span>
+        <h2>Take a look around</h2>
+      </div>
+      <p class="lead reveal d1" style="margin:0">One full size outdoor hardcourt, well maintained and extremely private. Tap any photo to see it larger.</p>
+    </div>
+
+    <div class="court-gallery reveal">
+      <button class="shot ga" aria-label="Open photo: full court">
+        <img src="https://swimply.imgix.net/thumbnails/1719675166895-IMG_1784.jpeg?auto=compress%2Cformat&fit=min&w=1300&q=70" alt="Full view of the hardcourt with net and white fence" loading="lazy">
+        <span class="tag"><i class="fa-solid fa-expand"></i> Full court</span>
+        <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+      </button>
+      <button class="shot gb" aria-label="Open photo: windscreens">
+        <img src="https://swimply.imgix.net/thumbnails/1719675167375-IMG_1785.jpeg?auto=compress%2Cformat&fit=min&w=1100&q=70" alt="Court corner with green windscreens and palm trees" loading="lazy">
+        <span class="tag"><i class="fa-solid fa-eye-slash"></i> Windscreens all around</span>
+        <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+      </button>
+      <button class="shot video gv" data-video="9szhdakzZZVyIcYtPWG1MbjaPcq49Ih00h01o7P4YJ3DM" aria-label="Play the court video tour">
+        <img src="https://image.mux.com/9szhdakzZZVyIcYtPWG1MbjaPcq49Ih00h01o7P4YJ3DM/thumbnail.jpg?width=700&time=1" alt="Video tour of the court" loading="lazy">
+        <span class="play-btn"><i class="fa-solid fa-play"></i></span>
+        <span class="tag"><i class="fa-solid fa-video"></i> Video tour</span>
+      </button>
+      <button class="shot gc" aria-label="Open photo: net up close">
+        <img src="https://swimply.imgix.net/thumbnails/1750043729292-image.jpg?auto=compress%2Cformat&fit=min&w=800&q=70" alt="Close up of the tennis net" loading="lazy">
+        <span class="tag"><i class="fa-solid fa-grip-lines"></i> Net up close</span>
+        <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+      </button>
+      <button class="shot gd" aria-label="Open photo: court at night">
+        <img src="https://swimply.imgix.net/thumbnails/1750043927958-image.jpg?auto=compress%2Cformat&fit=min&w=900&q=70" alt="Court lit up for night play" loading="lazy">
+        <span class="tag"><i class="fa-solid fa-lightbulb"></i> Lit for night play</span>
+        <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+      </button>
+      <button class="shot g1" aria-label="Open photo from the video tour">
+        <img src="https://image.mux.com/9szhdakzZZVyIcYtPWG1MbjaPcq49Ih00h01o7P4YJ3DM/thumbnail.jpg?width=900&time=3" alt="Court view from the video tour" loading="lazy">
+        <span class="tag"><i class="fa-solid fa-camera"></i> Court view</span>
+        <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+      </button>
+      <button class="shot g2" aria-label="Open photo from the video tour">
+        <img src="https://image.mux.com/9szhdakzZZVyIcYtPWG1MbjaPcq49Ih00h01o7P4YJ3DM/thumbnail.jpg?width=1200&time=5" alt="Court view from the video tour" loading="lazy">
+        <span class="tag"><i class="fa-solid fa-camera"></i> Around the court</span>
+        <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+      </button>
+      <button class="shot g3" aria-label="Open photo from the video tour">
+        <img src="https://image.mux.com/9szhdakzZZVyIcYtPWG1MbjaPcq49Ih00h01o7P4YJ3DM/thumbnail.jpg?width=1200&time=7" alt="Court view from the video tour" loading="lazy">
+        <span class="tag"><i class="fa-solid fa-camera"></i> Another angle</span>
+        <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+      </button>
+      <button class="shot g4" aria-label="Open photo from the video tour">
+        <img src="https://image.mux.com/9szhdakzZZVyIcYtPWG1MbjaPcq49Ih00h01o7P4YJ3DM/thumbnail.jpg?width=900&time=9" alt="Court view from the video tour" loading="lazy">
+        <span class="tag"><i class="fa-solid fa-camera"></i> Court details</span>
+        <span class="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+      </button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.4rem" class="reveal">
+      <p class="gallery-note" style="margin:0"><i class="fa-solid fa-circle-info"></i> Bring your own rackets and balls. The court is yours for the whole booking.</p>
+      <span class="gallery-count"><i class="fa-regular fa-images"></i> 8 photos &middot; 1 video</span>
+    </div>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section class="play" id="play">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal">
+        <span class="kicker"><i class="fa-solid fa-baseball"></i> Made for tennis</span>
+        <h2>However you play</h2>
+      </div>
+      <p class="lead reveal d1" style="margin:0">The house rule is simple: just tennis. That keeps the court quiet, clean and ready for your game.</p>
+    </div>
+    <div class="play-grid">
+      <article class="play-card reveal">
+        <span class="num">01</span>
+        <span class="ico"><i class="fa-solid fa-face-smile"></i></span>
+        <h3>Casual Hitting</h3>
+        <p>Rally with a friend, warm up your serve or bring the family for an easy hour outdoors.</p>
+      </article>
+      <article class="play-card reveal d1">
+        <span class="num">02</span>
+        <span class="ico"><i class="fa-solid fa-trophy"></i></span>
+        <h3>Match Play</h3>
+        <p>Singles or doubles with no one waiting on the next court. Play your sets at your own pace.</p>
+      </article>
+      <article class="play-card reveal d2">
+        <span class="num">03</span>
+        <span class="ico"><i class="fa-solid fa-chalkboard-user"></i></span>
+        <h3>Lessons &amp; Training</h3>
+        <p>A private spot for coaches and students to work on drills without an audience.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section id="rates">
+  <div class="wrap rates-grid">
+    <div>
+      <span class="kicker reveal"><i class="fa-solid fa-tag"></i> Simple pricing</span>
+      <h2 class="reveal d1">Court rates</h2>
+      <p class="lead reveal d1">Pay by the hour. Add lights if your session runs into the evening.</p>
+      <div class="rate-list">
+        <div class="rate-row reveal">
+          <div class="l"><i class="fa-solid fa-sun"></i><div><b>Standard hours</b><small>Per hour, up to 10 players</small></div></div>
+          <div class="p">$35<span>/hr</span></div>
+        </div>
+        <div class="rate-row reveal d1">
+          <div class="l"><i class="fa-solid fa-moon"></i><div><b>Late hours</b><small>Per hour, later sessions</small></div></div>
+          <div class="p">$40<span>/hr</span></div>
+        </div>
+        <div class="rate-row reveal d2">
+          <div class="l"><i class="fa-solid fa-lightbulb"></i><div><b>Court lights</b><small>1 hour / 1.5 hours</small></div></div>
+          <div class="p">$10<span> / $15</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="planner reveal d1" aria-labelledby="planner-title">
+      <h3 id="planner-title">Plan your session</h3>
+      <p class="sub">Pick your options to see a rough cost, then book your time on Swimply.</p>
+
+      <div class="field">
+        <span class="lbl" id="lbl-hours">How long?</span>
+        <div class="chips" role="group" aria-labelledby="lbl-hours" data-group="hours">
+          <button class="chip" data-v="1" aria-pressed="true">1 hr</button>
+          <button class="chip" data-v="1.5" aria-pressed="false">1.5 hrs</button>
+          <button class="chip" data-v="2" aria-pressed="false">2 hrs</button>
+          <button class="chip" data-v="3" aria-pressed="false">3 hrs</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="lbl-time">When?</span>
+        <div class="chips" role="group" aria-labelledby="lbl-time" data-group="time">
+          <button class="chip" data-v="35" aria-pressed="true"><i class="fa-solid fa-sun"></i>Standard</button>
+          <button class="chip" data-v="40" aria-pressed="false"><i class="fa-solid fa-moon"></i>Late hours</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="lbl-lights">Court lights?</span>
+        <div class="chips" role="group" aria-labelledby="lbl-lights" data-group="lights">
+          <button class="chip" data-v="0" aria-pressed="true">No lights</button>
+          <button class="chip" data-v="10" aria-pressed="false"><i class="fa-solid fa-lightbulb"></i>1 hr ($10)</button>
+          <button class="chip" data-v="15" aria-pressed="false"><i class="fa-solid fa-lightbulb"></i>1.5 hrs ($15)</button>
+        </div>
+      </div>
+
+      <div class="total">
+        <div><small>Estimated court cost</small><span id="breakdown" style="font-size:.85rem;color:rgba(255,255,255,.75);font-weight:600">1 hr &times; $35</span></div>
+        <output id="total" aria-live="polite">$35</output>
+      </div>
+      <a class="btn btn-ball book-link" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-calendar-check"></i> Pick a Time on Swimply</a>
+      <p class="fine"><i class="fa-solid fa-circle-info"></i> Final price, fees and open times are shown on Swimply.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOST -->
+<section class="host" id="host">
+  <div class="wrap">
+    <div class="host-grid reveal">
+      <div class="avatar" id="avatar">
+        <img src="https://swimply.imgix.net/thumbnails/1719674340.jpeg?auto=compress%2Cformat&fit=min&w=260&q=70" alt="Feliks, the host" onerror="this.remove();this.parentNode.textContent='F'">
+      </div>
+      <div>
+        <span class="kicker"><i class="fa-solid fa-hand"></i> Meet your host</span>
+        <h2>Hi, I'm Feliks</h2>
+        <p>A retired computer analyst who loves sharing his court with players around the Valley. Guests often mention how friendly and helpful he is, and how well the court is kept.</p>
+        <div class="host-facts">
+          <span><i class="fa-solid fa-circle-check"></i>Verified host</span>
+          <span><i class="fa-solid fa-calendar"></i>Hosting since 2024</span>
+          <span><i class="fa-solid fa-bolt"></i>Replies within an hour</span>
+        </div>
+      </div>
+      <a class="btn btn-dark book-link" href="#" target="_blank" rel="noopener"><i class="fa-regular fa-message"></i> Message Feliks</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal">
+        <span class="kicker"><i class="fa-solid fa-comments"></i> Player reviews</span>
+        <h2>Game, set, five stars</h2>
+      </div>
+      <div class="reviews-top reveal d1">
+        <div class="big-score">4.9</div>
+        <div>
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>88 reviews &middot; Top rated &middot; Highly rebooked</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-grid">
+      <article class="review reveal">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <q>Host was friendly, the court was well maintained and the lights worked well.</q>
+        <div class="who"><span class="ini">A</span><div><b>Adam</b><small>Evening session</small></div></div>
+      </article>
+      <article class="review reveal d1">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <q>Nice court, and a really helpful and friendly host.</q>
+        <div class="who"><span class="ini">B</span><div><b>Brian</b><small>Verified guest</small></div></div>
+      </article>
+      <article class="review reveal d2">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <q>Nice courts and a very nice host. Great spot for lessons.</q>
+        <div class="who"><span class="ini">N</span><div><b>Navapoom</b><small>Lessons</small></div></div>
+      </article>
+      <article class="review reveal">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <q>Feliks and his court are great. Always good.</q>
+        <div class="who"><span class="ini">M</span><div><b>Melissa</b><small>Repeat guest</small></div></div>
+      </article>
+      <article class="review reveal d1">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <q>An amazing host. Would book again.</q>
+        <div class="who"><span class="ini">A</span><div><b>Arslan</b><small>Verified guest</small></div></div>
+      </article>
+      <article class="review reveal d2">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <q>Wonderful hospitality from the host. Highly recommend.</q>
+        <div class="who"><span class="ini">V</span><div><b>Vlad</b><small>Verified guest</small></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GOOD TO KNOW -->
+<section class="know" id="know">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal">
+        <span class="kicker"><i class="fa-solid fa-clipboard-list"></i> Before you play</span>
+        <h2>Good to know</h2>
+      </div>
+      <p class="lead reveal d1" style="margin:0">A few quick details so your booking goes smoothly.</p>
+    </div>
+    <div class="know-grid">
+      <div class="know-box reveal">
+        <h3><i class="fa-solid fa-circle-check"></i> What you get</h3>
+        <ul class="know-list ok">
+          <li><i class="fa-solid fa-table-tennis-paddle-ball"></i><div><b>1 outdoor hardcourt</b><small>Full size, well maintained, all to yourself</small></div></li>
+          <li><i class="fa-solid fa-eye-slash"></i><div><b>Extremely private</b><small>Secluded from neighbors and the main house</small></div></li>
+          <li><i class="fa-solid fa-square-parking"></i><div><b>Parking for 5 cars</b><small>Right on site</small></div></li>
+          <li><i class="fa-solid fa-children"></i><div><b>All ages welcome</b><small>Up to 10 players per booking</small></div></li>
+          <li><i class="fa-solid fa-rotate-left"></i><div><b>Free cancellation</b><small>Full refund up to 2 hours before your time</small></div></li>
+        </ul>
+      </div>
+      <div class="know-box reveal d1">
+        <h3><i class="fa-solid fa-ban" style="color:#b2402c"></i> House rules</h3>
+        <ul class="know-list no">
+          <li><i class="fa-solid fa-table-tennis-paddle-ball"></i><div><b>Just tennis</b><small>The court is for tennis play only</small></div></li>
+          <li><i class="fa-solid fa-restroom"></i><div><b>No restroom on site</b><small>Plan ahead before you arrive</small></div></li>
+          <li><i class="fa-solid fa-ban-smoking"></i><div><b>No smoking or alcohol</b><small>Keep the court clean and safe</small></div></li>
+          <li><i class="fa-solid fa-volume-xmark"></i><div><b>No parties or loud music</b><small>Respect the quiet neighborhood</small></div></li>
+          <li><i class="fa-solid fa-paw"></i><div><b>No pets</b><small>Please leave furry friends at home</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="final-grid">
+    <div class="final-img"><img src="https://swimply.imgix.net/thumbnails/1750043927958-image.jpg?auto=compress%2Cformat&fit=min&w=1400&q=70" alt="Private tennis court ready for play" loading="lazy"></div>
+    <div class="final-copy reveal">
+      <span class="kicker" style="color:var(--ball)"><i class="fa-solid fa-flag-checkered"></i> Your serve</span>
+      <h2>The court is <em>open</em>. Grab your racket.</h2>
+      <p>See open times, pick your hour and get instant confirmation on Swimply. Free cancellation up to 2 hours before.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:.9rem">
+        <a class="btn btn-ball book-link" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-calendar-check"></i> Book Court Time</a>
+        <a class="btn btn-line" href="#rates"><i class="fa-solid fa-tag"></i> View Rates</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#home" class="logo" style="margin-bottom:1rem"><span class="mark"><i class="fa-solid fa-table-tennis-paddle-ball"></i></span>Feliks Court</a>
+      <p style="max-width:36ch">A private outdoor hardcourt in Sherman Oaks, Los Angeles. Book by the hour for casual play, matches and lessons.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#court">The Court</a></li>
+        <li><a href="#rates">Rates</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#know">Good to Know</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i> Sherman Oaks, Los Angeles, CA</li>
+        <li><i class="fa-solid fa-clock"></i> Book by the hour</li>
+        <li><a class="book-link" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-calendar-check"></i> Book on Swimply</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">&copy; <span id="yr"></span> Feliks Court. All rights reserved.</div>
+</footer>
+
+<!-- Mobile sticky booking bar -->
+<div class="mobile-cta" id="mobileCta">
+  <div><b>$35</b> <span style="font-size:.85rem;opacity:.8">/ hour</span></div>
+  <a class="btn btn-ball book-link" href="#" target="_blank" rel="noopener">Book Now <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<script>
+const BOOK_URL = "https://swimply.com/pooldetails/75650";
+document.querySelectorAll(".book-link").forEach(a => a.href = BOOK_URL);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* Header + mobile bar on scroll */
+const header = document.querySelector("header");
+const mobileCta = document.getElementById("mobileCta");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function onScroll(){
+  const y = scrollY;
+  header.classList.toggle("scrolled", y > 40);
+  mobileCta.classList.toggle("show", y > 500);
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* Burger */
+const burger = document.getElementById("burger"), drawer = document.getElementById("drawer");
+function setDrawer(open){
+  document.body.classList.toggle("drawer-open", open);
+  drawer.setAttribute("aria-hidden", !open);
+  burger.setAttribute("aria-expanded", open);
+  if (open) document.getElementById("drawerClose").focus(); else burger.focus({preventScroll:true});
+}
+burger.addEventListener("click", () => setDrawer(true));
+document.getElementById("drawerClose").addEventListener("click", () => setDrawer(false));
+document.getElementById("drawerOverlay").addEventListener("click", () => setDrawer(false));
+drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setDrawer(false)));
+addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("drawer-open")) setDrawer(false); });
+matchMedia("(min-width:821px)").addEventListener("change", e => { if (e.matches) setDrawer(false); });
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* Session planner */
+const state = {hours:1, time:35, lights:0};
+const totalEl = document.getElementById("total"), bd = document.getElementById("breakdown");
+document.querySelectorAll(".chips").forEach(group => {
+  group.addEventListener("click", e => {
+    const chip = e.target.closest(".chip"); if (!chip) return;
+    group.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip));
+    state[group.dataset.group] = parseFloat(chip.dataset.v);
+    calc();
+  });
+});
+function calc(){
+  const total = state.hours * state.time + state.lights;
+  totalEl.textContent = "$" + (Number.isInteger(total) ? total : total.toFixed(2));
+  bd.textContent = `${state.hours} hr${state.hours>1?"s":""} × $${state.time}` + (state.lights ? ` + $${state.lights} lights` : "");
+  totalEl.classList.add("bump"); setTimeout(() => totalEl.classList.remove("bump"), 250);
+}
+
+/* Lightbox (photos + video tour) */
+const shots = [...document.querySelectorAll(".shot")];
+const items = shots.map(s => {
+  const im = s.querySelector("img");
+  return s.dataset.video
+    ? {video:s.dataset.video, alt:im.alt}
+    : {src:im.src.replace(/w=\d+/, "w=1800").replace(/width=\d+/, "width=1800"), alt:im.alt};
+});
+const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCount = document.getElementById("lbCount");
+const lbVid = document.createElement("video");
+lbVid.controls = true; lbVid.playsInline = true; lbVid.style.display = "none";
+lbImg.after(lbVid);
+let cur = 0, lastFocus, hls;
+function stopVideo(){ lbVid.pause(); if (hls){ hls.destroy(); hls = null; } lbVid.removeAttribute("src"); lbVid.load(); lbVid.style.display = "none"; }
+function show(i){
+  cur = (i + items.length) % items.length;
+  const it = items[cur];
+  stopVideo();
+  if (it.video){
+    lbImg.style.display = "none"; lbVid.style.display = "block";
+    lbVid.poster = `https://image.mux.com/${it.video}/thumbnail.jpg?width=1600&time=1`;
+    const url = `https://stream.mux.com/${it.video}.m3u8`;
+    if (lbVid.canPlayType("application/vnd.apple.mpegurl")) lbVid.src = url;
+    else if (window.Hls && Hls.isSupported()){ hls = new Hls(); hls.loadSource(url); hls.attachMedia(lbVid); }
+    lbVid.play().catch(()=>{});
+  } else {
+    lbImg.style.display = "block"; lbImg.src = it.src; lbImg.alt = it.alt;
+  }
+  lbCount.textContent = `${cur+1} / ${items.length}`;
+}
+function openLb(i){ lastFocus = document.activeElement; show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("lbClose").focus(); }
+function closeLb(){ stopVideo(); lb.classList.remove("open"); document.body.style.overflow = ""; lastFocus && lastFocus.focus(); }
+shots.forEach((s, i) => s.addEventListener("click", () => openLb(i)));
+document.getElementById("lbClose").onclick = closeLb;
+document.getElementById("lbPrev").onclick = () => show(cur - 1);
+document.getElementById("lbNext").onclick = () => show(cur + 1);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowRight") show(cur + 1);
+  if (e.key === "ArrowLeft") show(cur - 1);
+});
+let tx = 0;
+lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
+</script>
+</body>
+</html>
